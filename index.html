@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Posture Police HQ</title>
+<link rel="stylesheet" href="posture.css">
+</head>
+<body>
+
+<!-- ── Boot / Calibration screen ── -->
+<div id="loadingScreen">
+  <div class="boot-title">POSTURE POLICE</div>
+  <div class="boot-badge">🚔</div>
+
+  <div class="boot-text">
+    <span class="boot-line ok" style="animation-delay:0.1s">POSTURE_POLICE_OS v1.0 initialising</span>
+    <span class="boot-line ok" style="animation-delay:0.4s">Loading surveillance module</span>
+    <span class="boot-line ok" style="animation-delay:0.7s">Connecting to spine database</span>
+    <span class="boot-line wait" style="animation-delay:1.0s">Awaiting camera feed</span>
+  </div>
+
+  <div class="cal-steps">
+    <div class="cal-step active" id="cal-model">
+      <span>&#x1F9E0; Loading AI detection models</span>
+      <span class="cal-check">&#x2713;</span>
+    </div>
+    <div class="cal-step" id="cal-pose">
+      <span>&#x1F9CD; Detecting upper body &mdash; step back from camera!</span>
+      <span class="cal-check">&#x2713;</span>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+
+  <div id="calMsg">Initialising...</div>
+</div>
+
+<!-- ── Main app ── -->
+<div class="app">
+  <header class="hq-header">
+    <div class="hq-badge">
+      <span class="badge-icon">🚔</span>
+      <div>
+        <div class="hq-title">POSTURE POLICE</div>
+        <div class="hq-subtitle">SPINAL SURVEILLANCE DIVISION</div>
+      </div>
+    </div>
+    <div class="threat-level">
+      <div class="threat-label">THREAT LEVEL</div>
+      <div class="threat-value CLEAR" id="threatValue">CLEAR</div>
+    </div>
+  </header>
+
+  <div class="main-content">
+
+    <!-- Camera feed -->
+    <div class="feed-wrap status-CLEAR" id="feedWrap">
+      <div class="feed-label">LIVE FEED // SUBJECT MONITORED</div>
+      <div class="feed-rec"><span class="rec-dot"></span>REC</div>
+      <div class="no-record-note">&#x1F512; no footage is recorded or stored</div>
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="violation-flash" id="violationFlash"></div>
+    </div>
+
+    <!-- Side panel -->
+    <div class="side-panel">
+
+      <div class="panel-block">
+        <div class="panel-block-title">OFFENCE COUNT</div>
+        <div class="offence-display">
+          <div class="offence-count zero" id="offenceCount">0</div>
+          <div class="offence-label">VIOLATIONS LOGGED</div>
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-block-title">SPINAL METRICS</div>
+        <div class="metric-row">
+          <span class="metric-name">Slouch</span>
+          <span class="metric-val" id="mSlouch">&ndash;</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Forward Head</span>
+          <span class="metric-val" id="mForward">&ndash;</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Shoulder Tilt</span>
+          <span class="metric-val" id="mTilt">&ndash;</span>
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-block-title">OFFICER'S ASSESSMENT</div>
+        <div class="roast-box">
+          <div class="roast-text" id="roastText">Awaiting subject...</div>
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-block-title">SESSION LOG</div>
+        <div class="log-list" id="logList">
+          <div class="log-entry">
+            <span class="log-time">--:--:--</span>
+            <span class="log-msg">Surveillance initiated.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── Arrest popup ── -->
+<div id="arrestPopup">
+  <div class="arrest-inner">
+    <div class="arrest-icon">🚨</div>
+    <div class="arrest-title">YOU'RE UNDER ARREST</div>
+    <div class="arrest-charge">
+      You have accumulated <strong>8 posture violations</strong>.<br>
+      Charges: Reckless Slouching, Aggravated Forward Head,<br>
+      and Failure to Respect Your Own Spine.
+    </div>
+    <div class="arrest-roast" id="arrestRoast"></div>
+    <button class="arrest-btn" onclick="dismissArrest()">POST BAIL &amp; SIT UP STRAIGHT</button>
+  </div>
+</div>
+
+<!-- ── Footer ── -->
+<footer>
+  <a href="https://yanisa.netlify.app/" target="_blank" rel="noreferrer">yanisa srisa-ard</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js" crossorigin="anonymous"></script>
+<script src="posture.js"></script>
+</body>
+</html>
